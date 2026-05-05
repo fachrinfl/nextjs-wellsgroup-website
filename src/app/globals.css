@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0f0f0f;
+  --color-bg-elevated: #100a08;
+  --color-foreground: #ffffff;
+  --color-muted: #a0a7b8;
+  --color-secondary-white: #f6f4f1;
+  --color-card-light: #f8fafc;
+  --font-display: var(--font-manrope), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+}
+
+html,
+body {
+  background: var(--color-bg);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+}
+
+/* Tailwind v4 reads font-display / font-sans utilities from theme tokens */
+
+/* Expansion animation used by CrossServiceEcosystem when a sub-service list opens. */
+@keyframes subservices-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.subservices-enter {
+  animation: subservices-enter 320ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .subservices-enter {
+    animation: none;
+  }
+}
