@@ -1,0 +1,141 @@
+# Caddy v2 — TLS termination + reverse proxy for the Wells Group stack.
+#
+# Auto-TLS via Let's Encrypt for every host below. Certs + ACME state live in the
+# `caddy_data` Docker volume (back it up monthly). Caddy renews automatically ~30
+# days before expiry — no cron, no certbot, no manual intervention.
+#
+# Hosts covered:
+#   wellsgroup.io           — marketing site (Next.js)
+#   www.wellsgroup.io       — 308 → apex
+#   admin.wellsgroup.io     — Strapi admin UI
+#   api.wellsgroup.io       — Strapi REST + GraphQL (admin paths blocked)
+#   cdn.wellsgroup.io       — MinIO public bucket (read-only public)
+
+{
+	# Email registered with Let's Encrypt for renewal notices and recovery.
+	email {$ACME_EMAIL}
+
+	# To verify DNS/firewall without burning the LE prod rate limit, swap in staging:
+	# acme_ca https://acme-staging-v02.api.letsencrypt.org/directory
+
+	servers {
+		protocols h1 h2 h3
+	}
+}
+
+# Snippet: security headers shared across user-facing hosts.
+(security_headers) {
+	header {
+		# Enforce HTTPS on all subdomains for two years.
+		Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		X-Frame-Options "SAMEORIGIN"
+		Permissions-Policy "geolocation=(), microphone=(), camera=(), payment=(), usb=(), gyroscope=(), accelerometer=(), magnetometer=(), midi=(), interest-cohort=()"
+		# Caddy adds Server: by default; suppress for less fingerprinting.
+		-Server
+	}
+}
+
+# Rate-limit zone for form/POST traffic on api.* (Strapi). 30 requests/min/IP.
+# Requires the rate_limit module — Caddy build includes it. If you swap to vanilla
+# caddy:latest, comment this and the api.* `rate_limit` directive.
+# (rate_limit_form) {
+# 	rate_limit {
+# 		zone form {
+# 			key {remote_host}
+# 			events 30
+# 			window 1m
+# 		}
+# 	}
+# }
+
+# ---------- Marketing site (apex) ----------
+{$WEB_DOMAIN} {
+	import security_headers
+
+	header {
+		# CSP scoped to our own infra. 'unsafe-inline' is needed for Next.js inline
+		# styles + the small bootstrap script Next ships; keep this tight if/when
+		# we add a nonce-based pipeline.
+		Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' fonts.googleapis.com; font-src 'self' fonts.gstatic.com data:; img-src 'self' data: blob: https://{$CDN_DOMAIN}; connect-src 'self' https://{$API_DOMAIN}; frame-ancestors 'self'; base-uri 'self'; form-action 'self'"
+	}
+
+	encode gzip zstd
+
+	# Long-cache hashed Next assets.
+	@nextStatic path /_next/static/*
+	header @nextStatic Cache-Control "public, max-age=31536000, immutable"
+
+	reverse_proxy web:3030 {
+		header_up X-Forwarded-Proto {scheme}
+	}
+}
+
+# www → apex (HTTPS preserved by Caddy auto-TLS).
+www.{$WEB_DOMAIN} {
+	import security_headers
+	redir https://{$WEB_DOMAIN}{uri} permanent
+}
+
+# ---------- Strapi admin ----------
+{$ADMIN_DOMAIN} {
+	import security_headers
+
+	# Strapi admin is a single-page app — keep CSP loose enough for its bundled
+	# editor (CodeMirror, etc.). connect-src includes self + cdn for media preview.
+	header {
+		Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://{$CDN_DOMAIN} market-assets.strapi.io; connect-src 'self' https://{$CDN_DOMAIN} market-assets.strapi.io; frame-ancestors 'self'"
+	}
+
+	encode gzip zstd
+
+	reverse_proxy cms:1337 {
+		header_up X-Forwarded-Proto {scheme}
+	}
+}
+
+# ---------- Strapi API ----------
+{$API_DOMAIN} {
+	import security_headers
+
+	header {
+		Access-Control-Allow-Origin "https://{$WEB_DOMAIN}"
+		Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
+		Access-Control-Allow-Headers "Authorization, Content-Type"
+		Vary "Origin"
+	}
+
+	# Block admin UI + content-manager + content-type-builder on the API host —
+	# the admin only lives at admin.wellsgroup.io.
+	@adminPath path /admin* /content-manager* /content-type-builder* /upload* /users-permissions*
+	respond @adminPath 404
+
+	encode gzip zstd
+
+	# Uncomment if you switch to a Caddy build with the rate_limit module:
+	# import rate_limit_form
+
+	reverse_proxy cms:1337 {
+		header_up X-Forwarded-Proto {scheme}
+	}
+}
+
+# ---------- MinIO public bucket (CDN) ----------
+{$CDN_DOMAIN} {
+	import security_headers
+
+	header {
+		Cache-Control "public, max-age=31536000, immutable"
+		# Cross-origin media (used by api.* responses pointing browsers at cdn.*).
+		Access-Control-Allow-Origin "*"
+		Access-Control-Allow-Methods "GET, HEAD, OPTIONS"
+	}
+
+	encode gzip zstd
+
+	reverse_proxy minio:9000 {
+		header_up Host {host}
+		header_up X-Forwarded-Proto {scheme}
+	}
+}

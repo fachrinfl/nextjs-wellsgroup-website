@@ -1,7 +1,7 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
 # dependencies
-/node_modules
+node_modules/
 /.pnp
 .pnp.*
 .yarn/*
@@ -14,7 +14,7 @@
 /coverage
 
 # next.js
-/.next/
+**/.next/
 /out/
 
 # production
@@ -31,7 +31,26 @@ yarn-error.log*
 .pnpm-debug.log*
 
 # env files (can opt-in for committing if needed)
-.env*
+.env
+.env.*
+!.env.deploy.local.example
+!infra/docker/.env.example
+!apps/*/.env.example
+
+# deploy artifacts
+/.deploy-artifact/
+/.deploy-artifact-*/
+
+# strapi
+apps/cms/.cache/
+apps/cms/.tmp/
+apps/cms/build/
+apps/cms/dist/
+apps/cms/public/uploads/
+apps/cms/database/migrations/
+
+# clickup spec contains sensitive credentials in plaintext — keep local-only
+documentation/clickup-tasks/
 
 # vercel
 .vercel

@@ -1,3 +1,6 @@
+import type { Metadata } from "next";
+import { isLocale, type Locale, DEFAULT_LOCALE } from "@/lib/i18n";
+import { pageMetadata } from "@/lib/seo";
 import { HeroFrame } from "@/components/HeroFrame";
 import { AiSeoAgency } from "@/components/sections/AiSeoAgency";
 import { BicycleAuditToOperation } from "@/components/sections/BicycleAuditToOperation";
@@ -14,6 +17,27 @@ import { ProvenSystems } from "@/components/sections/ProvenSystems";
 import { RevenueEngineFunnel } from "@/components/sections/RevenueEngineFunnel";
 import { SystemsWeCommand } from "@/components/sections/SystemsWeCommand";
 import { TopBar } from "@/components/sections/TopBar";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale: raw } = await params;
+  const locale: Locale = isLocale(raw) ? raw : DEFAULT_LOCALE;
+  return pageMetadata({
+    locale,
+    path: "/",
+    title:
+      locale === "ru"
+        ? "WellsGroup — Технологии, которые работают"
+        : "WellsGroup — Building Technology That Operates",
+    description:
+      locale === "ru"
+        ? "WellsGroup проектирует и обслуживает единую цифровую инфраструктуру, которая выдерживает производственные нагрузки и поддерживает рост бизнеса."
+        : "WellsGroup engineers the structural integrity of your business — building and operating unified digital infrastructure that survives production pressure and thrives under growth.",
+  });
+}
 
 export default function HomePage() {
   return (

@@ -1,162 +1,126 @@
 /* eslint-disable @next/next/no-img-element */
-import { figmaAssets } from "@/lib/figma-assets";
+import { icons } from "@/lib/icons";
+
+/**
+ * The WellsGroup Lifecycle: From Audit to Operation — Figma node
+ * 538:5668 (first half).
+ *
+ * Sits inside the continuous `bg-[#fbfbfb]` panel that starts at
+ * <CrossServiceEcosystem /> (rounded TOP) and ends at
+ * <OwnershipOverDelivery /> (rounded BOTTOM). This component itself
+ * has NO border-radius — the rounding lives on the bookending
+ * sections, and the shared cream background is what stitches them
+ * together.
+ *
+ * Layout per Figma:
+ *  - Outer `bg-[#fbfbfb] pt-[100px] px-[80px]` (top-only padding;
+ *    the spacing to the next section is provided by that section's
+ *    own `pt-[100px]`, giving the Figma `gap-[100px]` between blocks)
+ *  - Inner stack `gap-[48px] items-start max-w-[1280px]`
+ *  - Heading group `gap-[24px] items-start`:
+ *    * H2 `Manrope ExtraBold 36/1.2 #0f0f0f`, two lines via explicit
+ *      break — "The WellsGroup Lifecycle: \nFrom Audit to Operation"
+ *    * Sub copy `Inter Regular 16/1.6 #333` left-aligned
+ *  - Cards in a 2×2 grid `grid-cols-2 gap-[48px]`. Each card:
+ *    * `bg-[#333] gap-[12px] items-start px-[49px] py-[33px]
+ *      rounded-[32px] drop-shadow-[0_1px_1px_rgba(0,0,0,0.05)]`
+ *    * Top row: 24×24 mono icon (left) + number `Inter Bold 48/48
+ *      #a0a7b8` (right) via `flex justify-between items-center`
+ *    * Title `Manrope ExtraBold 24/32` white
+ *    * Body `Inter Regular 14/1.6 #a0a7b8`
+ *
+ * Note: the body copy for phase 01 reproduces a Figma copy bug
+ * verbatim (".lyze data flows and bottlenecks" trailing fragment).
+ */
+
+type Phase = {
+  number: string;
+  title: string;
+  description: string;
+  iconSrc: string;
+};
+
+const phases: Phase[] = [
+  {
+    number: "01",
+    title: "System Discovery & Mapping",
+    description:
+      "We analyze your existing data flows and manual friction points to find the root cause of operational slowdowns.lyze data flows and bottlenecks",
+    iconSrc: icons.lifecycleDiscovery,
+  },
+  {
+    number: "02",
+    title: "Architectural Roadmap",
+    description:
+      "We design a scalable blueprint that ensures your technology can grow five times its current size without breaking.",
+    iconSrc: icons.lifecycleRoadmap,
+  },
+  {
+    number: "03",
+    title: "Deployment & Launch",
+    description:
+      "We develop and deploy your systems to live production environments, with rigorous testing and zero-latency goals.",
+    iconSrc: icons.lifecycleDeployment,
+  },
+  {
+    number: "04",
+    title: "Systems Architecture",
+    description:
+      "Engineering the blueprint for a high-availability technological stack.",
+    iconSrc: icons.lifecycleArchitecture,
+  },
+];
+
+function PhaseCard({ phase }: { phase: Phase }) {
+  return (
+    <div className="bg-[#333] border border-transparent flex flex-col gap-[12px] items-start min-w-px px-[49px] py-[33px] relative rounded-[32px] drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)]">
+      {/* Top row — icon (left) + number (right) */}
+      <div className="flex items-center justify-between relative shrink-0 w-full">
+        <img
+          alt=""
+          aria-hidden="true"
+          className="block size-[24px] shrink-0"
+          src={phase.iconSrc}
+        />
+        <p className="font-sans font-bold leading-[48px] text-[48px] text-[#a0a7b8] whitespace-nowrap">
+          {phase.number}
+        </p>
+      </div>
+      <h3 className="font-display font-extrabold leading-[32px] text-[24px] text-white whitespace-nowrap">
+        {phase.title}
+      </h3>
+      <p className="font-sans font-normal leading-[1.6] text-[14px] text-[#a0a7b8] w-full">
+        {phase.description}
+      </p>
+    </div>
+  );
+}
 
 export function BicycleAuditToOperation() {
   return (
-    <>
-      <div className="bg-[#fbfbfb] content-stretch flex flex-col gap-12 lg:gap-[100px] items-center px-6 md:px-12 lg:px-[80px] py-16 lg:py-[100px] relative shrink-0 w-full -mt-px">
-        <div className="content-stretch flex flex-col gap-8 lg:gap-[48px] items-start relative shrink-0 w-full">
-          <div className="content-stretch flex flex-col gap-[24px] items-center relative shrink-0 w-full">
-            <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
-              <div className="flex flex-col font-display font-extrabold justify-center leading-[0] relative shrink-0 text-[28px] sm:text-[32px] lg:text-[36px] text-[color:#0f0f0f] w-full">
-                <p className="leading-[1.2]">
-                  The WellsGroup Lifecycle: From Audit to Operation
-                </p>
-              </div>
-            </div>
-            <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
-              <div className="flex flex-col font-sans font-normal justify-center leading-[0] not-italic relative shrink-0 text-[#333] text-[14px] lg:text-[16px] w-full">
-                <p className="leading-[1.6]">{`Our approach is transparent, disciplined, and focused on outcomes. We don't just build technology; we manage its entire lifecycle. `}</p>
-              </div>
-            </div>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-[48px] items-stretch justify-center relative shrink-0 w-full">
-            <div className="bg-[#333] border border-[rgba(0,0,0,0)] border-solid content-stretch drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)] flex flex-col gap-[12px] items-start min-w-0 px-6 sm:px-8 lg:px-[49px] py-6 lg:py-[33px] relative rounded-[24px] lg:rounded-[32px] w-full">
-              <div className="relative shrink-0 w-full">
-                <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex items-center justify-between relative size-full">
-                  <div className="relative shrink-0 size-[24px]">
-                    <div className="absolute inset-[-5.56%]">
-                      <img
-                        alt=""
-                        className="block max-w-none size-full"
-                        src={figmaAssets.imgIcon1}
-                      />
-                    </div>
-                  </div>
-                  <div className="h-[48px] relative shrink-0 w-[53.063px]">
-                    <p className="absolute font-sans font-bold leading-[48px] left-0 not-italic text-[32px] lg:text-[48px] text-[color:#a0a7b8] top-0 whitespace-nowrap">
-                      01
-                    </p>
-                  </div>
-                </div>
-              </div>
-              <div className="relative shrink-0">
-                <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex items-center justify-center relative size-full">
-                  <p className="font-display font-extrabold leading-[28px] lg:leading-[32px] relative shrink-0 text-[20px] lg:text-[24px] text-white">{`System Discovery & Mapping`}</p>
-                </div>
-              </div>
-              <div className="relative shrink-0 w-full">
-                <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex items-center justify-center relative size-full">
-                  <p className="flex-[1_0_0] font-sans font-normal leading-[1.6] min-w-px not-italic relative text-[14px] text-[color:#a0a7b8]">
-                    We analyze your existing data flows and manual friction
-                    points to find the root cause of operational slowdowns.lyze
-                    data flows and bottlenecks
-                  </p>
-                </div>
-              </div>
-            </div>
-            <div className="bg-[#333] border border-[rgba(0,0,0,0)] border-solid content-stretch drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)] flex flex-col gap-[12px] items-start min-w-0 px-6 sm:px-8 lg:px-[49px] py-6 lg:py-[33px] relative rounded-[24px] lg:rounded-[32px] w-full">
-              <div className="relative shrink-0 w-full">
-                <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex items-center justify-between relative size-full">
-                  <div className="relative shrink-0 size-[24px]">
-                    <img
-                      alt=""
-                      className="absolute block inset-0 max-w-none size-full"
-                      src={figmaAssets.imgIcon2}
-                    />
-                  </div>
-                  <div className="h-[48px] relative shrink-0 w-[65px]">
-                    <p className="absolute font-sans font-bold leading-[48px] left-0 not-italic text-[32px] lg:text-[48px] text-[color:#a0a7b8] top-0 whitespace-nowrap">
-                      02
-                    </p>
-                  </div>
-                </div>
-              </div>
-              <div className="relative shrink-0">
-                <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex items-center justify-center relative size-full">
-                  <p className="font-display font-extrabold leading-[28px] lg:leading-[32px] relative shrink-0 text-[20px] lg:text-[24px] text-white">
-                    Architectural Roadmap
-                  </p>
-                </div>
-              </div>
-              <div className="relative shrink-0 w-full">
-                <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex items-center justify-center relative size-full">
-                  <p className="flex-[1_0_0] font-sans font-normal leading-[1.6] min-w-px not-italic relative text-[14px] text-[color:#a0a7b8]">
-                    We design a scalable blueprint that ensures your technology
-                    can grow five times its current size without breaking.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-[48px] items-stretch justify-center relative shrink-0 w-full">
-            <div className="bg-[#333] border border-[rgba(0,0,0,0)] border-solid content-stretch drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)] flex flex-col gap-[12px] items-start min-w-0 px-6 sm:px-8 lg:px-[49px] py-6 lg:py-[33px] relative rounded-[24px] lg:rounded-[32px] w-full">
-              <div className="relative shrink-0 w-full">
-                <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex items-center justify-between relative size-full">
-                  <div className="relative shrink-0 size-[24px]">
-                    <img
-                      alt=""
-                      className="absolute block inset-0 max-w-none size-full"
-                      src={figmaAssets.imgIcon3}
-                    />
-                  </div>
-                  <div className="h-[48px] relative shrink-0 w-[65px]">
-                    <p className="absolute font-sans font-bold leading-[48px] left-0 not-italic text-[32px] lg:text-[48px] text-[color:#a0a7b8] top-0 whitespace-nowrap">
-                      03
-                    </p>
-                  </div>
-                </div>
-              </div>
-              <div className="relative shrink-0">
-                <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex items-center justify-center relative size-full">
-                  <p className="font-display font-extrabold leading-[28px] lg:leading-[32px] relative shrink-0 text-[20px] lg:text-[24px] text-white">{`Deployment & Launch`}</p>
-                </div>
-              </div>
-              <div className="relative shrink-0 w-full">
-                <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex items-center justify-center relative size-full">
-                  <p className="flex-[1_0_0] font-sans font-normal leading-[1.6] min-w-px not-italic relative text-[14px] text-[color:#a0a7b8]">
-                    We develop and deploy your systems to live production
-                    environments, with rigorous testing and zero-latency goals.
-                  </p>
-                </div>
-              </div>
-            </div>
-            <div className="bg-[#333] border border-[rgba(0,0,0,0)] border-solid content-stretch drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)] flex flex-col gap-[12px] items-start min-w-0 px-6 sm:px-8 lg:px-[49px] py-6 lg:py-[33px] relative rounded-[24px] lg:rounded-[32px] w-full self-stretch">
-              <div className="relative shrink-0 w-full">
-                <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex items-center justify-between relative size-full">
-                  <div className="relative shrink-0 size-[24px]">
-                    <img
-                      alt=""
-                      className="absolute block inset-0 max-w-none size-full"
-                      src={figmaAssets.imgIcon4}
-                    />
-                  </div>
-                  <div className="h-[48px] relative shrink-0 w-[65px]">
-                    <p className="absolute font-sans font-bold leading-[48px] left-0 not-italic text-[32px] lg:text-[48px] text-[color:#a0a7b8] top-0 whitespace-nowrap">
-                      04
-                    </p>
-                  </div>
-                </div>
-              </div>
-              <div className="relative shrink-0">
-                <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex items-center justify-center relative size-full">
-                  <p className="font-display font-extrabold leading-[28px] lg:leading-[32px] relative shrink-0 text-[20px] lg:text-[24px] text-white">
-                    Systems Architecture
-                  </p>
-                </div>
-              </div>
-              <div className="relative shrink-0 w-full">
-                <div className="bg-clip-padding border-0 border-[transparent] border-solid content-stretch flex items-center justify-center relative size-full">
-                  <p className="flex-[1_0_0] font-sans font-normal leading-[1.6] min-w-px not-italic relative text-[14px] text-[color:#a0a7b8]">
-                    Engineering the blueprint for a high-availability
-                    technological stack.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
+    <div className="bg-[#fbfbfb] flex flex-col items-center pt-[100px] px-[80px] relative shrink-0 w-full -mt-px">
+      <div className="flex flex-col gap-[48px] items-start max-w-[1280px] relative shrink-0 w-full">
+        {/* Heading group — left-aligned per Figma */}
+        <div className="flex flex-col gap-[24px] items-start relative shrink-0 w-full">
+          <h2 className="font-display font-extrabold leading-[1.2] text-[36px] text-[#0f0f0f] w-full whitespace-pre-wrap">
+            {"The WellsGroup Lifecycle: \nFrom Audit to Operation"}
+          </h2>
+          <p className="font-sans font-normal leading-[1.6] text-[16px] text-[#333] w-full">
+            Our approach is transparent, disciplined, and focused on outcomes. We
+            don&apos;t just build technology; we manage its entire lifecycle.
+          </p>
+        </div>
+
+        {/* 2×2 phase card grid. No `items-start` — we want CSS Grid's
+            default `align-items: stretch` so cards in the same row
+            equalize to the tallest one (matches Figma's `self-stretch`
+            on card 04, which has shorter body copy than card 03). */}
+        <div className="grid grid-cols-2 gap-[48px] relative shrink-0 w-full">
+          {phases.map((phase) => (
+            <PhaseCard key={phase.number} phase={phase} />
+          ))}
         </div>
       </div>
-    </>
+    </div>
   );
 }

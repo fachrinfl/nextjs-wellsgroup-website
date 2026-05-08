@@ -1,0 +1,41 @@
+{
+  "collectionName": "components_sections_media_text",
+  "info": {
+    "displayName": "Media + text",
+    "icon": "picture",
+    "description": "Two-up section: media (image or video) on one side, rich-text on the other. Covers CEO Message, Who We Are content, Our Values content, Long-term Vision content."
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "body": {
+      "type": "blocks"
+    },
+    "media": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images", "videos"]
+    },
+    "mediaSide": {
+      "type": "enumeration",
+      "enum": ["left", "right"],
+      "default": "left"
+    },
+    "theme": {
+      "type": "enumeration",
+      "enum": ["light", "dark"],
+      "default": "light"
+    },
+    "cta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.cta"
+    }
+  }
+}

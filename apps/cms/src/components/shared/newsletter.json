@@ -1,0 +1,31 @@
+{
+  "collectionName": "components_shared_newsletters",
+  "info": {
+    "displayName": "Newsletter",
+    "icon": "envelope",
+    "description": "Newsletter signup band copy + form action. Used in the recurring NewsletterCta band on every page."
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string",
+      "required": true
+    },
+    "subheading": {
+      "type": "text"
+    },
+    "ctaLabel": {
+      "type": "string",
+      "required": true,
+      "default": "Subscribe"
+    },
+    "placeholder": {
+      "type": "string",
+      "default": "you@example.com"
+    },
+    "formActionUrl": {
+      "type": "string",
+      "description": "Server endpoint that accepts the email POST. Leave empty to use the default /api/newsletter handler."
+    }
+  }
+}

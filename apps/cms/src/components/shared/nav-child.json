@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_shared_nav_children",
+  "info": {
+    "displayName": "Nav child",
+    "icon": "link",
+    "description": "Second-level nav link. Strapi components can't recurse, so this is a flat sub-item type."
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "href": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text"
+    }
+  }
+}

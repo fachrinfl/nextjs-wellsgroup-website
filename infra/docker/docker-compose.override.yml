@@ -1,0 +1,21 @@
+# Local-dev overrides — auto-loaded by `docker compose` when present.
+#
+# Production compose keeps Postgres + MinIO internal-only (no host ports), since
+# only Caddy should be reachable from the host. For local dev the apps run natively
+# on the host (`pnpm --filter @wellsgroup/cms develop` and `pnpm --filter @wellsgroup/web dev`),
+# so they need the data services bound to 127.0.0.1.
+#
+# This file is gitignored if you want — but committing it is fine; it's dev-only
+# convenience and doesn't expose anything to the public internet.
+
+services:
+  postgres:
+    ports:
+      # 5432 is in use on this host (local Postgres install). Map to 5433 — apps/cms/.env
+      # has DATABASE_PORT=5433 to match. Inside the docker network nothing changes.
+      - "127.0.0.1:5433:5432"
+
+  minio:
+    ports:
+      - "127.0.0.1:9000:9000"   # S3 API
+      - "127.0.0.1:9001:9001"   # Console (visit http://localhost:9001)

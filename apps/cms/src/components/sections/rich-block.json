@@ -1,0 +1,31 @@
+{
+  "collectionName": "components_sections_rich_blocks",
+  "info": {
+    "displayName": "Rich block",
+    "icon": "paragraph",
+    "description": "Generic title + body block. Body is Strapi blocks — sanitize when rendering."
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "body": {
+      "type": "blocks"
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "imagePosition": {
+      "type": "enumeration",
+      "enum": ["left", "right", "center"],
+      "default": "right"
+    }
+  }
+}

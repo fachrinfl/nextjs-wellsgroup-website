@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_shared_service_cards",
+  "info": {
+    "displayName": "Service card",
+    "icon": "grid",
+    "description": "Single card in service-cards sections (Digital Marketing services, Web Design approach cards)."
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "body": {
+      "type": "text"
+    },
+    "icon": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "href": {
+      "type": "string",
+      "description": "Optional click-through link"
+    }
+  }
+}

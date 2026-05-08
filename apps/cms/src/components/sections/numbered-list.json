@@ -1,0 +1,34 @@
+{
+  "collectionName": "components_sections_numbered_lists",
+  "info": {
+    "displayName": "Numbered list",
+    "icon": "bulletList",
+    "description": "Section of numbered rows with icons. Covers Key Sectors, Standards of Execution, Wells Group Lifecycle, What We Build."
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text"
+    },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.numbered-item"
+    },
+    "closingBody": {
+      "type": "blocks"
+    },
+    "cta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.cta"
+    }
+  }
+}

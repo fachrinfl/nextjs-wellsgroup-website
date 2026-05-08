@@ -32,13 +32,24 @@ import type { ReactNode } from "react";
  * a tinted radial-gradient fallback (purple/blue glow on #100a08)
  * stays visible underneath.
  */
-export function HeroFrame({ children }: { children: ReactNode }) {
+export function HeroFrame({
+  children,
+  videoSrc = "/videos/hero-bg.mp4",
+}: {
+  children: ReactNode;
+  /**
+   * Path to the background MP4. Defaults to the home-page bokeh loop;
+   * override per-page when a section needs its own footage (e.g. the
+   * About → How We Operate page uses `/videos/how-we-operate-bg.mp4`).
+   */
+  videoSrc?: string;
+}) {
   return (
     <div className="relative w-full overflow-hidden rounded-bl-[64px] rounded-br-[64px]">
       {/* 1. Base color matching Figma's `#100A08`. */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-[#100a08] rounded-bl-[64px] rounded-br-[64px]"
+        className="absolute inset-0 bg-[#0f0f0f]/50 rounded-bl-[64px] rounded-br-[64px]"
       />
 
       {/* 2. Static gradient fallback — visible while the video loads or
@@ -57,9 +68,14 @@ export function HeroFrame({ children }: { children: ReactNode }) {
       />
 
       {/* 3. Looping background video. Browsers that don't find the
-            source simply leave the gradient fallback visible. */}
+            source simply leave the gradient fallback visible. The
+            0.7 opacity dims the footage so the foreground darkening
+            overlay (layer 4) can push contrast high enough for the
+            hero copy to stay readable on bright bokeh frames. */}
       <video
+        key={videoSrc}
         className="absolute inset-0 size-full object-cover pointer-events-none rounded-bl-[64px] rounded-br-[64px]"
+        style={{ opacity: 0.7 }}
         autoPlay
         loop
         muted
@@ -68,19 +84,22 @@ export function HeroFrame({ children }: { children: ReactNode }) {
         aria-hidden="true"
       >
         {/* If you encode a webm later, add it as the first <source> so
-            browsers that support it can pick the smaller file:
-            <source src="/videos/hero-bg.webm" type="video/webm" /> */}
-        <source src="/videos/hero-bg.mp4" type="video/mp4" />
+            browsers that support it can pick the smaller file. */}
+        <source src={videoSrc} type="video/mp4" />
       </video>
 
-      {/* 4. The 50% rgba(15,15,15) Figma darkening overlay — one
-            full-frame layer over the video. Applying it here (rather
-            than on each child) means Navbar's backdrop-blur reads the
-            already-tinted video, so the tint is identical under the
-            navbar and the hero with no visible seam. */}
+      {/* 4. The rgba(15,15,15,0.8) darkening overlay — one full-frame
+            layer over the video. Applying it here (rather than on each
+            child) means Navbar's backdrop-blur reads the already-tinted
+            video, so the tint is identical under the navbar and the
+            hero with no visible seam. The opacity is bumped above
+            Figma's spec'd 0.5 (and combined with the 0.7 video opacity
+            on layer 3) to keep hero copy legible across every page's
+            background footage. */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-[#0f0f0f]/90 rounded-bl-[64px] rounded-br-[64px]"
+        className="absolute inset-0 rounded-bl-[64px] rounded-br-[64px]"
+        style={{ backgroundColor: "rgba(15, 15, 15, 0.8)" }}
       />
 
       {/* 5. Foreground content. `relative` gives it its own stacking

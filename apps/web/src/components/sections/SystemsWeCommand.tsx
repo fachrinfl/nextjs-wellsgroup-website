@@ -1,9 +1,41 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element */
-import { useState } from "react";
 import { systemsAssets } from "@/lib/figma-assets";
 import { icons } from "@/lib/icons";
+import { ToggleIcon } from "@/components/ui/ToggleIcon";
+import { useState } from "react";
+
+/**
+ * Systems We Command — Figma node 534:5114.
+ *
+ * Two-column layout inside a `bg-[#fbfbfb] rounded-[64px]` panel:
+ *  - Left col (`flex-1`): heading, hero media (TL + BR rounded `[48px]`,
+ *    h-[400px]), and the intro paragraph
+ *  - Right col (`flex-1` with `pt-[64px]`): four cards stacked, each
+ *    with a 1px `#0f0f0f` bottom hairline; description + logo strip
+ *    appear when the card is expanded. CTA "Book a System Consultation"
+ *    sits below the cards.
+ *
+ * Per Figma 581:5380 only the first card (Cloud Infrastructure)
+ * renders OPEN with the dark `[#0f0f0f]` 48×48 minus overlay; the
+ * remaining three cards are collapsed and show the plus glyph. We use
+ * MULTI-open accordion semantics so each card toggles independently.
+ *
+ * Pixel-perfect details:
+ *  - Outer `bg-[#fbfbfb] px-[80px] py-[100px] rounded-[64px]`
+ *  - Container `gap-[64px] items-start justify-center w-full`
+ *  - Heading `Manrope ExtraBold 36/1.2 #0f0f0f`
+ *  - Avatar circle `size-[48px] rounded-[48px]` with 1px `#0f0f0f` border
+ *    around the brand glyph; the Communication & Support card uses a
+ *    raw 48px image with no ring (matches Figma's `data-name="Overlay"`
+ *    plain `<img>` variant).
+ *  - Toggle `48×48 bg-[#0f0f0f] rounded-[12px]` holding 24×24 plus/minus
+ *  - Body 16px Inter `#333` line-height 1.6, logos row `gap-x-[24px]
+ *    gap-y-[16px]` flex-wrap, both `pt-[16px]`
+ *  - CTA `bg-[#0f0f0f] px-[32px] py-[20px] rounded-[100px]`, label
+ *    `Inter SemiBold 16/1.6` white
+ */
 
 type CardLogo = {
   src: string;
@@ -67,9 +99,27 @@ const cards: SystemCard[] = [
     iconWidth: 18,
     iconHeight: 18,
     logos: [
-      { src: systemsAssets.imgImage22, alt: "HubSpot", width: 73, height: 32, cover: true },
-      { src: systemsAssets.imgImage23, alt: "HighLevel", width: 109, height: 32, cover: true },
-      { src: systemsAssets.imgImage24, alt: "Asana", width: 141, height: 32, cover: true },
+      {
+        src: systemsAssets.imgImage22,
+        alt: "HubSpot",
+        width: 73,
+        height: 32,
+        cover: true,
+      },
+      {
+        src: systemsAssets.imgImage23,
+        alt: "HighLevel",
+        width: 109,
+        height: 32,
+        cover: true,
+      },
+      {
+        src: systemsAssets.imgImage24,
+        alt: "Asana",
+        width: 141,
+        height: 32,
+        cover: true,
+      },
       {
         src: systemsAssets.imgSalesforceIdN3OdcTg11,
         alt: "Salesforce",
@@ -98,8 +148,20 @@ const cards: SystemCard[] = [
         height: 32,
         cover: true,
       },
-      { src: systemsAssets.imgImage27, alt: "Slack", width: 48, height: 48, cover: true },
-      { src: systemsAssets.imgImage26, alt: "Zapier", width: 94, height: 32, cover: true },
+      {
+        src: systemsAssets.imgImage27,
+        alt: "Slack",
+        width: 48,
+        height: 48,
+        cover: true,
+      },
+      {
+        src: systemsAssets.imgImage26,
+        alt: "Zapier",
+        width: 94,
+        height: 32,
+        cover: true,
+      },
     ],
   },
   {
@@ -110,8 +172,20 @@ const cards: SystemCard[] = [
     iconWidth: 22,
     iconHeight: 16,
     logos: [
-      { src: systemsAssets.imgImage28, alt: "Stripe", width: 77, height: 32, cover: true },
-      { src: systemsAssets.imgImage29, alt: "PayPal", width: 120, height: 32, cover: true },
+      {
+        src: systemsAssets.imgImage28,
+        alt: "Stripe",
+        width: 77,
+        height: 32,
+        cover: true,
+      },
+      {
+        src: systemsAssets.imgImage29,
+        alt: "PayPal",
+        width: 120,
+        height: 32,
+        cover: true,
+      },
     ],
   },
   {
@@ -120,27 +194,30 @@ const cards: SystemCard[] = [
       "We deliver integrated communication and support systems that enhance customer engagement and ensure seamless user experiences.",
     rawIcon: systemsAssets.imgOverlay,
     logos: [
-      { src: systemsAssets.imgImage30, alt: "Twilio", width: 45, height: 48, cover: true },
-      { src: systemsAssets.imgImage31, alt: "Intercom", width: 48, height: 48, cover: true },
-      { src: systemsAssets.imgImage33, alt: "Zendesk", width: 48, height: 48, cover: true },
+      {
+        src: systemsAssets.imgImage30,
+        alt: "Twilio",
+        width: 45,
+        height: 48,
+        cover: true,
+      },
+      {
+        src: systemsAssets.imgImage31,
+        alt: "Intercom",
+        width: 48,
+        height: 48,
+        cover: true,
+      },
+      {
+        src: systemsAssets.imgImage33,
+        alt: "Zendesk",
+        width: 48,
+        height: 48,
+        cover: true,
+      },
     ],
   },
 ];
-
-function ToggleIcon({ expanded }: { expanded: boolean }) {
-  return (
-    <div className="bg-[#0f0f0f] flex items-center justify-center rounded-[12px] shrink-0 size-[48px]">
-      <img
-        alt=""
-        aria-hidden="true"
-        src={expanded ? icons.minus : icons.plus}
-        width={24}
-        height={24}
-        className="size-6"
-      />
-    </div>
-  );
-}
 
 function CardAvatar({ card }: { card: SystemCard }) {
   if (card.rawIcon) {
@@ -176,21 +253,31 @@ function CardAvatar({ card }: { card: SystemCard }) {
 }
 
 export function SystemsWeCommand() {
-  // Per Figma node 581:5380, "Cloud Infrastructure" (index 0) is the only
-  // card expanded by default; the rest start collapsed with a + icon.
-  const [expandedIndex, setExpandedIndex] = useState<number | null>(0);
+  // Per Figma 581:5380 only Cloud Infrastructure (index 0) renders
+  // open with the minus glyph; the other three cards show the plus
+  // glyph and have their description/logo strip collapsed. Multi-open
+  // semantics so each card toggles independently of the others.
+  const [expanded, setExpanded] = useState<Set<number>>(() => new Set([0]));
+
+  const toggle = (index: number) =>
+    setExpanded((current) => {
+      const next = new Set(current);
+      if (next.has(index)) next.delete(index);
+      else next.add(index);
+      return next;
+    });
 
   return (
-    <div className="bg-[#fbfbfb] flex flex-col items-center px-6 md:px-12 lg:px-[80px] py-16 lg:py-[100px] rounded-[64px] w-full">
-      <div className="flex flex-col lg:flex-row gap-12 lg:gap-[64px] items-start justify-center w-full">
+    <div className="bg-[#fbfbfb] flex flex-col items-center py-[100px] rounded-[64px] w-full">
+      <div className="flex gap-[64px] items-start max-w-[1280px] justify-center w-full">
         {/* Left column: heading, hero video, intro paragraph */}
-        <div className="flex flex-1 flex-col gap-6 lg:gap-[32px] items-start min-w-px w-full">
-          <div className="flex flex-col gap-[24px] items-start max-w-full lg:w-[672px] w-full">
-            <h2 className="font-display font-extrabold leading-[1.2] text-[28px] lg:text-[36px] text-[#0f0f0f]">
+        <div className="flex flex-1 flex-col gap-[32px] items-start min-w-px">
+          <div className="flex flex-col gap-[24px] items-start max-w-[672px] w-full">
+            <h2 className="font-display font-extrabold leading-[1.2] text-[36px] text-[#0f0f0f]">
               Systems We Command
             </h2>
           </div>
-          <div className="relative h-[220px] sm:h-[300px] lg:h-[400px] overflow-hidden rounded-br-[32px] rounded-tl-[32px] lg:rounded-br-[48px] lg:rounded-tl-[48px] w-full">
+          <div className="relative h-[400px] overflow-hidden rounded-br-[48px] rounded-tl-[48px] w-full">
             <video
               className="absolute inset-0 size-full object-cover pointer-events-none"
               src="/videos/clean-corporate-animation.mp4"
@@ -202,17 +289,18 @@ export function SystemsWeCommand() {
               aria-hidden="true"
             />
           </div>
-          <p className="font-sans font-normal leading-[1.6] text-[#333] text-[14px] lg:text-[16px] w-full">
-            A professional system must integrate seamlessly with the world&rsquo;s most powerful
-            tools. We specialize in deep-API integration for mission-critical environments.
+          <p className="font-sans font-normal leading-[1.6] text-[#333] text-[16px] w-full">
+            A professional system must integrate seamlessly with the
+            world&rsquo;s most powerful tools. We specialize in deep-API
+            integration for mission-critical environments.
           </p>
         </div>
 
         {/* Right column: accordion-style cards + CTA */}
-        <div className="flex flex-1 flex-col gap-8 lg:gap-[48px] items-start justify-center min-w-px lg:pt-[64px]">
-          <div className="flex flex-col gap-4 lg:gap-[24px] items-start w-full">
+        <div className="flex flex-1 flex-col gap-[48px] items-start justify-center min-w-px pt-[64px]">
+          <div className="flex flex-col gap-[24px] items-start w-full">
             {cards.map((card, index) => {
-              const expanded = expandedIndex === index;
+              const isOpen = expanded.has(index);
               const panelId = `system-card-panel-${index}`;
               return (
                 <article
@@ -221,9 +309,9 @@ export function SystemsWeCommand() {
                 >
                   <button
                     type="button"
-                    aria-expanded={expanded}
+                    aria-expanded={isOpen}
                     aria-controls={panelId}
-                    onClick={() => setExpandedIndex(expanded ? null : index)}
+                    onClick={() => toggle(index)}
                     className="flex gap-[12px] items-start w-full cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0f0f0f] focus-visible:ring-offset-2 rounded-sm"
                   >
                     <div className="flex flex-1 flex-col items-start min-w-px">
@@ -236,7 +324,7 @@ export function SystemsWeCommand() {
                         </div>
                       </div>
                     </div>
-                    <ToggleIcon expanded={expanded} />
+                    <ToggleIcon expanded={isOpen} />
                   </button>
 
                   {/*
@@ -249,13 +337,15 @@ export function SystemsWeCommand() {
                   <div
                     id={panelId}
                     role="region"
-                    aria-hidden={!expanded}
+                    aria-hidden={!isOpen}
                     className={`grid w-full transition-[grid-template-rows,opacity] duration-300 ease-out ${
-                      expanded ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                      isOpen
+                        ? "grid-rows-[1fr] opacity-100"
+                        : "grid-rows-[0fr] opacity-0"
                     }`}
                   >
                     <div className="min-h-0 overflow-hidden">
-                      <p className="font-sans font-normal leading-[1.6] text-[#333] text-[14px] lg:text-[16px] pt-[12px] w-full">
+                      <p className="font-sans font-normal leading-[1.6] text-[#333] text-[16px] pt-[12px] w-full">
                         {card.description}
                       </p>
 
@@ -264,12 +354,17 @@ export function SystemsWeCommand() {
                           <div
                             key={logo.src}
                             className={`relative shrink-0 ${logo.overflowClip ? "overflow-clip" : ""}`}
-                            style={{ width: `${logo.width}px`, height: `${logo.height}px` }}
+                            style={{
+                              width: `${logo.width}px`,
+                              height: `${logo.height}px`,
+                            }}
                           >
                             <img
                               alt={logo.alt}
                               className={`absolute inset-0 max-w-none size-full ${
-                                logo.cover ? "object-contain pointer-events-none" : ""
+                                logo.cover
+                                  ? "object-contain pointer-events-none"
+                                  : ""
                               }`}
                               src={logo.src}
                             />
@@ -285,7 +380,7 @@ export function SystemsWeCommand() {
 
           <button
             type="button"
-            className="bg-[#0f0f0f] flex flex-col items-center justify-center px-[24px] py-[16px] sm:px-[32px] sm:py-[20px] rounded-[100px] cursor-pointer transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0f0f0f] focus-visible:ring-offset-2 w-full sm:w-auto"
+            className="bg-[#0f0f0f] flex flex-col items-center justify-center px-[32px] py-[20px] rounded-[100px] cursor-pointer transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0f0f0f] focus-visible:ring-offset-2"
           >
             <span className="font-sans font-semibold leading-[1.6] text-[16px] text-center text-white whitespace-nowrap">
               Book a System Consultation

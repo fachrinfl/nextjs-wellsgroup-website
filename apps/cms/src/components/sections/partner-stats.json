@@ -1,0 +1,31 @@
+{
+  "collectionName": "components_sections_partner_stats",
+  "info": {
+    "displayName": "Partner stats",
+    "icon": "handshake",
+    "description": "Partner logo strip with a featured stat (value + label). Used as the recurring partner band on every page."
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "statValue": {
+      "type": "string"
+    },
+    "statLabel": {
+      "type": "string"
+    },
+    "partners": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::partner.partner"
+    }
+  }
+}

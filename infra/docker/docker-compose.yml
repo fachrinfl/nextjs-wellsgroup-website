@@ -1,0 +1,196 @@
+# Wells Group — full stack on a single Hostinger VPS.
+# Services: Caddy (TLS + reverse proxy), web (Next 16), cms (Strapi 5),
+# postgres 16 (Strapi DB + future app DB), minio (S3-compatible media store).
+#
+# Run from the monorepo root:
+#   docker compose -f infra/docker/docker-compose.yml --env-file infra/docker/.env up -d
+#
+# All env values come from infra/docker/.env (copy from .env.example, never commit).
+# Build context is the monorepo root so Dockerfiles can see apps/web and apps/cms.
+
+name: wellsgroup
+
+networks:
+  edge:        # public-facing — only caddy is reachable from the host
+  internal:    # private — db + minio + apps talk here
+
+volumes:
+  pg_data:
+  minio_data:
+  cms_uploads:        # legacy local uploads dir, kept as fallback before S3 plugin is configured
+  caddy_data:         # Let's Encrypt certs + ACME state — back this up
+  caddy_config:
+
+services:
+  # ---------- Reverse proxy + TLS ----------
+  caddy:
+    image: caddy:2.8-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"   # HTTP/3
+    volumes:
+      - ../../infra/docker/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    environment:
+      WEB_DOMAIN: ${WEB_DOMAIN:?WEB_DOMAIN required}
+      ADMIN_DOMAIN: ${ADMIN_DOMAIN:?ADMIN_DOMAIN required}
+      API_DOMAIN: ${API_DOMAIN:?API_DOMAIN required}
+      CDN_DOMAIN: ${CDN_DOMAIN:?CDN_DOMAIN required}
+      ACME_EMAIL: ${ACME_EMAIL:?ACME_EMAIL required}
+    networks:
+      - edge
+      - internal
+    depends_on:
+      - web
+      - cms
+      - minio
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:2019/config/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  # ---------- Marketing site (Next 16, standalone) ----------
+  web:
+    build:
+      context: ../..
+      dockerfile: infra/docker/web/Dockerfile
+    restart: unless-stopped
+    expose:
+      - "3030"
+    environment:
+      NODE_ENV: production
+      PORT: "3030"
+      HOSTNAME: "0.0.0.0"
+      NEXT_PUBLIC_CMS_API_URL: https://${API_DOMAIN}
+      NEXT_PUBLIC_CDN_URL: https://${CDN_DOMAIN}
+    networks:
+      - internal
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:3030/"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  # ---------- Strapi CMS ----------
+  cms:
+    build:
+      context: ../..
+      dockerfile: infra/docker/cms/Dockerfile
+    restart: unless-stopped
+    expose:
+      - "1337"
+    environment:
+      NODE_ENV: production
+      HOST: "0.0.0.0"
+      PORT: "1337"
+      URL: https://${API_DOMAIN}
+      ADMIN_URL: https://${ADMIN_DOMAIN}/admin
+      # --- Database ---
+      DATABASE_CLIENT: postgres
+      DATABASE_HOST: postgres
+      DATABASE_PORT: "5432"
+      DATABASE_NAME: ${POSTGRES_DB}
+      DATABASE_USERNAME: ${POSTGRES_USER}
+      DATABASE_PASSWORD: ${POSTGRES_PASSWORD}
+      DATABASE_SSL: "false"
+      # --- Strapi secrets (rotate on first deploy) ---
+      APP_KEYS: ${STRAPI_APP_KEYS}
+      API_TOKEN_SALT: ${STRAPI_API_TOKEN_SALT}
+      ADMIN_JWT_SECRET: ${STRAPI_ADMIN_JWT_SECRET}
+      JWT_SECRET: ${STRAPI_JWT_SECRET}
+      TRANSFER_TOKEN_SALT: ${STRAPI_TRANSFER_TOKEN_SALT}
+      ENCRYPTION_KEY: ${STRAPI_ENCRYPTION_KEY}
+      # --- S3 / MinIO upload provider ---
+      AWS_ACCESS_KEY_ID: ${MINIO_ROOT_USER}
+      AWS_ACCESS_SECRET: ${MINIO_ROOT_PASSWORD}
+      AWS_BUCKET: ${MINIO_BUCKET}
+      AWS_REGION: us-east-1
+      AWS_ENDPOINT: http://minio:9000
+      AWS_PUBLIC_BASE_URL: https://${CDN_DOMAIN}/${MINIO_BUCKET}
+    volumes:
+      - cms_uploads:/srv/app/public/uploads
+    networks:
+      - internal
+    depends_on:
+      postgres:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:1337/_health"]
+      interval: 30s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+
+  # ---------- Postgres 16 ----------
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ../../infra/docker/postgres/init:/docker-entrypoint-initdb.d:ro
+    networks:
+      - internal
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  # ---------- MinIO (S3-compatible) ----------
+  minio:
+    image: minio/minio:latest
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    expose:
+      - "9000"
+      - "9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+      MINIO_BROWSER_REDIRECT_URL: https://${CDN_DOMAIN}/minio
+    volumes:
+      - minio_data:/data
+    networks:
+      - internal
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+
+  # ---------- One-shot bucket init ----------
+  # Creates the bucket and applies a GetObject-only anonymous policy. The default
+  # `mc anonymous set download` on MinIO enables s3:GetObject AND s3:ListBucket —
+  # we explicitly avoid that to prevent enumeration of uploaded media. Re-runs
+  # are idempotent; the policy is reapplied on every start.
+  minio-init:
+    image: minio/mc:latest
+    depends_on:
+      minio:
+        condition: service_healthy
+    entrypoint: >
+      /bin/sh -c "
+      mc alias set local http://minio:9000 $$MINIO_ROOT_USER $$MINIO_ROOT_PASSWORD &&
+      mc mb --ignore-existing local/$$MINIO_BUCKET &&
+      printf '%s' '{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":{\"AWS\":[\"*\"]},\"Action\":[\"s3:GetObject\"],\"Resource\":[\"arn:aws:s3:::'$$MINIO_BUCKET'/*\"]}]}' > /tmp/policy.json &&
+      mc anonymous set-json /tmp/policy.json local/$$MINIO_BUCKET &&
+      echo 'MinIO bucket ready (GetObject only — no listing)'
+      "
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+      MINIO_BUCKET: ${MINIO_BUCKET}
+    networks:
+      - internal
+    restart: "no"

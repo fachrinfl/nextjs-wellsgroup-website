@@ -3,25 +3,28 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
-  },
-  "dependencies": {
-    "next": "16.2.4",
-    "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "dev": "pnpm data:up && concurrently -n cms,web -c green,cyan -k --restart-tries 0 \"pnpm dev:cms\" \"pnpm dev:web\"",
+    "dev:web": "pnpm --filter @wellsgroup/web dev",
+    "dev:cms": "pnpm --filter @wellsgroup/cms develop",
+    "data:up": "docker compose -f infra/docker/docker-compose.yml -f infra/docker/docker-compose.override.yml --env-file infra/docker/.env up -d postgres minio minio-init",
+    "data:down": "docker compose -f infra/docker/docker-compose.yml -f infra/docker/docker-compose.override.yml --env-file infra/docker/.env stop postgres minio minio-init",
+    "data:logs": "docker compose -f infra/docker/docker-compose.yml -f infra/docker/docker-compose.override.yml --env-file infra/docker/.env logs -f --tail=200 postgres minio",
+    "data:ps": "docker compose -f infra/docker/docker-compose.yml -f infra/docker/docker-compose.override.yml --env-file infra/docker/.env ps",
+    "build": "pnpm -r build",
+    "lint": "pnpm -r lint",
+    "deploy": "bash scripts/deploy.sh",
+    "deploy:web-only": "bash scripts/deploy-web-only.sh",
+    "rollback": "bash scripts/rollback.sh",
+    "compose:up": "bash -c 'source .env.deploy.local && ssh -p ${VPS_PORT:-22} $VPS_USER@$VPS_HOST \"cd /var/www/wellsgroup-website/current && docker compose --env-file .env up -d\"'",
+    "compose:down": "bash -c 'source .env.deploy.local && ssh -p ${VPS_PORT:-22} $VPS_USER@$VPS_HOST \"cd /var/www/wellsgroup-website/current && docker compose down\"'",
+    "compose:ps": "bash -c 'source .env.deploy.local && ssh -p ${VPS_PORT:-22} $VPS_USER@$VPS_HOST \"cd /var/www/wellsgroup-website/current && docker compose ps\"'",
+    "remote:logs:web": "bash -c 'source .env.deploy.local && ssh -p ${VPS_PORT:-22} $VPS_USER@$VPS_HOST \"cd /var/www/wellsgroup-website/current && docker compose logs -f --tail=200 web\"'",
+    "remote:logs:cms": "bash -c 'source .env.deploy.local && ssh -p ${VPS_PORT:-22} $VPS_USER@$VPS_HOST \"cd /var/www/wellsgroup-website/current && docker compose logs -f --tail=200 cms\"'",
+    "remote:logs:caddy": "bash -c 'source .env.deploy.local && ssh -p ${VPS_PORT:-22} $VPS_USER@$VPS_HOST \"cd /var/www/wellsgroup-website/current && docker compose logs -f --tail=200 caddy\"'",
+    "remote:logs:postgres": "bash -c 'source .env.deploy.local && ssh -p ${VPS_PORT:-22} $VPS_USER@$VPS_HOST \"cd /var/www/wellsgroup-website/current && docker compose logs -f --tail=200 postgres\"'"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "eslint": "^9",
-    "eslint-config-next": "16.2.4",
-    "tailwindcss": "^4",
-    "typescript": "^5"
+    "concurrently": "^9.2.1"
   },
   "packageManager": "pnpm@10.30.3+sha512.c961d1e0a2d8e354ecaa5166b822516668b7f44cb5bd95122d590dd81922f606f5473b6d23ec4a5be05e7fcd18e8488d47d978bbe981872f1145d06e9a740017"
 }

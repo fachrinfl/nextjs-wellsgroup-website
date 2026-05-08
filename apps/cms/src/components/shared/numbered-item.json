@@ -1,0 +1,28 @@
+{
+  "collectionName": "components_shared_numbered_items",
+  "info": {
+    "displayName": "Numbered item",
+    "icon": "list",
+    "description": "Single numbered row used in numbered-list sections (sectors, standards, lifecycle phases, what-we-build steps)."
+  },
+  "options": {},
+  "attributes": {
+    "number": {
+      "type": "string",
+      "required": true,
+      "maxLength": 8
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "body": {
+      "type": "text"
+    },
+    "icon": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    }
+  }
+}
