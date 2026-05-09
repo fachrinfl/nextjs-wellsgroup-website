@@ -17,7 +17,12 @@ export function SubServiceHero({
   description,
   ctaLabel = "Book a Consultation",
 }: {
-  eyebrow: string;
+  /**
+   * Optional uppercase pill rendered above the H1. When omitted (e.g.
+   * the PPC Marketing parent page), the H1 sits directly under the
+   * navbar with the description and CTA below it.
+   */
+  eyebrow?: string;
   titleLines: readonly [string, string] | readonly [string, string, string];
   /**
    * One-paragraph descriptions stay as a string. Pages with multiple
@@ -36,11 +41,13 @@ export function SubServiceHero({
         <div className="flex flex-col gap-[24px] items-start shrink-0 w-[720px]">
           <div className="flex flex-col gap-[24px] items-start w-full">
             <div className="flex flex-col gap-[12px] items-start w-full">
-              <span className="inline-flex flex-col items-center bg-[rgba(255,255,255,0.1)] px-[16px] py-[8px] rounded-[100px]">
-                <span className="font-sans font-medium leading-[15px] text-[10px] text-white tracking-[0.25px] uppercase">
-                  {eyebrow}
+              {eyebrow ? (
+                <span className="inline-flex flex-col items-center bg-[rgba(255,255,255,0.1)] px-[16px] py-[8px] rounded-[100px]">
+                  <span className="font-sans font-medium leading-[15px] text-[10px] text-white tracking-[0.25px] uppercase">
+                    {eyebrow}
+                  </span>
                 </span>
-              </span>
+              ) : null}
               <h1 className="font-display font-extrabold leading-[1.1] text-[56px] text-white tracking-[-1px] w-full">
                 {titleLines.map((line) => (
                   <span key={line} className="block">

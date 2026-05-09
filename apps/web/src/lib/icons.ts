@@ -126,6 +126,16 @@ export const icons = {
   franchiseContentOptIcon: "/icons/franchise-content-opt.svg",
   franchiseLandingIcon: "/icons/franchise-landing.svg",
 
+  // Search Engine Marketing page — 6 icons (24×24, rendered inside a
+  // 64×64 outlined circle) for the "Key Advantages of PPC SEM"
+  // numbered horizontal-row section.
+  semRecognitionIcon: "/icons/sem-recognition.svg",
+  semConversionIcon: "/icons/sem-conversion.svg",
+  semTargetingIcon: "/icons/sem-targeting.svg",
+  semCampaignIcon: "/icons/sem-campaign.svg",
+  semGrowthIcon: "/icons/sem-growth.svg",
+  semOrganicIcon: "/icons/sem-organic.svg",
+
   // Contact Us page — outlined icons for the location cards (pin /
   // phone / email), all rendered inside a magenta-bordered circle.
   contactLocationPin: "/icons/weui-location-outlined.svg",

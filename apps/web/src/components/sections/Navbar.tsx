@@ -150,7 +150,45 @@ const servicesMenu: readonly MenuItem[] = [
       },
     ],
   },
-  { label: "Pay Per Click Marketing", href: "#" },
+  {
+    label: "Pay Per Click Marketing",
+    href: "/services/pay-per-click-marketing",
+    children: [
+      // Same convention as the WD + DM + SEO fly-outs: drop the "PPC"
+      // / "Pay Per Click" parent prefix so labels read tightly inside
+      // the panel ("Search Engine Marketing" rather than "PPC Search
+      // Engine Marketing"). Page metadata + on-page card grids keep
+      // the verbose names for standalone-context readability.
+      {
+        label: "Search Engine Marketing",
+        href: "/services/pay-per-click-marketing/search-engine-marketing",
+      },
+      {
+        label: "Google Ads Management",
+        href: "/services/pay-per-click-marketing/google-ads-management-services",
+      },
+      {
+        label: "YouTube Advertising",
+        href: "/services/pay-per-click-marketing/youtube-advertising",
+      },
+      {
+        label: "Programmatic Advertising",
+        href: "/services/pay-per-click-marketing/programmatic-advertising",
+      },
+      {
+        label: "Lead Generation",
+        href: "/services/pay-per-click-marketing/lead-generation-services",
+      },
+      {
+        label: "Franchise PPC",
+        href: "/services/pay-per-click-marketing/franchise-ppc-marketing",
+      },
+      {
+        label: "Enterprise PPC",
+        href: "/services/pay-per-click-marketing/enterprise-ppc-marketing",
+      },
+    ],
+  },
   { label: "AI & Search Visibility", href: "#" },
   { label: "Social Media Marketing", href: "#" },
   { label: "Social Media Advertising", href: "#" },
