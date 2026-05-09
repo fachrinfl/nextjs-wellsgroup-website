@@ -43,7 +43,10 @@ const aboutLinks = [
 ] as const;
 
 const serviceLinks = [
-  { label: "Web Design & Development", href: "/services/web-design-and-development" },
+  {
+    label: "Web Design & Development",
+    href: "/services/web-design-and-development",
+  },
   { label: "Digital Marketing", href: "/services/digital-marketing" },
   { label: "Search Engine Optimization", href: "#" },
   { label: "Pay Per Click Marketing", href: "#" },
@@ -58,7 +61,7 @@ const caseStudies = [
   "Broadway Auto Transport",
   "NRG Transportation",
   "Safeeds Transportation",
-  "TransportVibe",
+  "Transportvibe",
   "Trustline Carriers",
 ] as const;
 
@@ -177,7 +180,6 @@ export function Footer() {
               ))}
             </div>
           </div>
-
         </div>
 
         {/* Bottom row: copyright + legal links + payment chip strip */}

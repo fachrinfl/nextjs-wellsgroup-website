@@ -753,14 +753,263 @@ function buildServices(assets: AssetMap) {
   ];
 }
 
-async function seedServices(strapi: Core.Strapi, assets: AssetMap) {
+/**
+ * Build the three sub-services that live under the Digital Marketing parent.
+ * Each one gets its own hero, partner band, capability grid, and FAQ — so the
+ * frontend can render `/services/digital-marketing/<slug>` from CMS data alone.
+ */
+function buildDigitalMarketingSubServices(
+  assets: AssetMap,
+  parent: string,
+) {
+  return [
+    {
+      slug: 'strategy-development',
+      title: 'Digital Marketing Strategy Development',
+      summary:
+        'Operating-grade digital marketing strategy: positioning, channel mix, target economics, and the rolling 12-month plan that ties them together.',
+      order: 10,
+      parent,
+      seo: {
+        metaTitle: 'Digital Marketing Strategy Development — WellsGroup',
+        metaDescription:
+          'A 90-day diagnostic + planning engagement that produces the marketing strategy, channel mix, and operating model your team will actually run.',
+        keywords: 'digital marketing strategy, marketing planning, channel mix',
+        noindex: false,
+      },
+      sections: [
+        {
+          __component: 'sections.hero',
+          eyebrow: 'Digital Marketing',
+          title: 'Strategy Development',
+          subtitle:
+            'A 90-day diagnostic and planning engagement that produces the strategy, channel mix, and operating cadence your marketing team will actually run.',
+          ctaLabel: 'Book the diagnostic',
+          ctaHref: '#contact',
+          background: aid(assets, 'hero.digital-marketing'),
+        },
+        partnerStatsSection(),
+        {
+          __component: 'sections.feature-grid',
+          eyebrow: 'Deliverables',
+          title: 'What you get',
+          description:
+            'Four artifacts your team can operate from on day 91 — not a slide deck nobody opens again.',
+          columns: '2' as const,
+          items: [
+            { title: 'Strategy document', description: 'Positioning, ICP, target unit economics, and where the next dollar of growth comes from.' },
+            { title: 'Channel architecture', description: 'Which channels operate today, which to add, and the budget shape across the next four quarters.' },
+            { title: 'Tooling stack', description: 'Analytics, attribution, lifecycle, and review cadence wired against your data model.' },
+            { title: 'Operating calendar', description: 'A weekly + monthly review rhythm with named owners and clear escalation paths.' },
+          ],
+        },
+        {
+          __component: 'sections.faq',
+          title: 'Frequently asked',
+          items: [
+            {
+              question: 'How is this different from a one-off strategy deck?',
+              answer: paragraphs(
+                'We stay on through the first quarter of execution. The plan is only worth what it produces in operating numbers, so we are accountable for both halves.',
+              ),
+            },
+            {
+              question: 'Do you require existing in-house marketing?',
+              answer: paragraphs(
+                'No. We can run the strategy alongside an existing team, alongside an external agency, or as the marketing function itself.',
+              ),
+            },
+          ],
+        },
+        closingCtaSection(),
+      ],
+    },
+    {
+      slug: 'franchise',
+      title: 'Franchise Digital Marketing',
+      summary:
+        'Multi-location marketing for franchise networks — brand consistency at the centre, local market nuance at every node.',
+      order: 20,
+      parent,
+      seo: {
+        metaTitle: 'Franchise Digital Marketing — WellsGroup',
+        metaDescription:
+          'A repeatable digital marketing model for franchise systems: shared brand assets, local-market acquisition, and a single operating dashboard across the network.',
+        keywords: 'franchise digital marketing, multi-location marketing, franchise growth',
+        noindex: false,
+      },
+      sections: [
+        {
+          __component: 'sections.hero',
+          eyebrow: 'Digital Marketing',
+          title: 'Franchise Marketing',
+          subtitle:
+            'Brand consistency at HQ, local-market acquisition at every franchisee — operated as one network, not fifty disconnected agencies.',
+          ctaLabel: 'Plan a network rollout',
+          ctaHref: '#contact',
+          background: aid(assets, 'hero.digital-marketing'),
+        },
+        partnerStatsSection(),
+        {
+          __component: 'sections.feature-grid',
+          eyebrow: 'Capabilities',
+          title: 'How a franchise engagement runs',
+          description:
+            'Three layers operated together — none of them work in isolation.',
+          columns: '3' as const,
+          items: [
+            { title: 'Brand system', description: 'Centralised identity, creative templates, and approval workflows that scale to every franchisee.' },
+            { title: 'Local activation', description: 'Geo-targeted paid media, local SEO, and review/reputation programs per location.' },
+            { title: 'Network reporting', description: 'A single operating dashboard so HQ sees every franchisee\'s performance against the same standards.' },
+          ],
+        },
+        {
+          __component: 'sections.numbered-list',
+          eyebrow: 'Rollout',
+          title: 'Three phases of franchise marketing',
+          items: [
+            { number: '01', title: 'Standardise', body: 'Lock down the brand assets, the messaging system, and the local-market playbook before scaling.' },
+            { number: '02', title: 'Pilot', body: 'Run the model in 3–5 markets, measure against operating targets, and refine the playbook.' },
+            { number: '03', title: 'Scale', body: 'Roll the playbook across the network with operating SLAs and central oversight.' },
+          ],
+        },
+        {
+          __component: 'sections.faq',
+          title: 'Frequently asked',
+          items: [
+            {
+              question: 'Do franchisees pay separately or is it bundled?',
+              answer: paragraphs(
+                'Both models work. Most networks run a hybrid — a brand-and-tooling fee paid by HQ, plus a per-location operating fee scoped to local performance.',
+              ),
+            },
+            {
+              question: 'Will franchisees still control their local marketing?',
+              answer: paragraphs(
+                'Yes. The model gives franchisees more leverage at the local level, not less — they get the brand machinery, the templates, and the analytics. They keep judgment over local market choices.',
+              ),
+            },
+          ],
+        },
+        closingCtaSection(),
+      ],
+    },
+    {
+      slug: 'enterprise',
+      title: 'Enterprise Digital Marketing',
+      summary:
+        'Marketing operated for large organisations — multiple stakeholders, compliance constraints, and the operating standards a Fortune-listed brand requires.',
+      order: 30,
+      parent,
+      seo: {
+        metaTitle: 'Enterprise Digital Marketing — WellsGroup',
+        metaDescription:
+          'Digital marketing operated to enterprise standards: governance, compliance, multi-stakeholder review cycles, and the data integrity required at scale.',
+        keywords: 'enterprise digital marketing, governance, compliance, scaled marketing',
+        noindex: false,
+      },
+      sections: [
+        {
+          __component: 'sections.hero',
+          eyebrow: 'Digital Marketing',
+          title: 'Enterprise Marketing',
+          subtitle:
+            'For organisations where marketing must navigate compliance, governance, and a dozen stakeholders before anything ships — and still operate to the same revenue numbers.',
+          ctaLabel: 'Talk to enterprise',
+          ctaHref: '#contact',
+          background: aid(assets, 'hero.digital-marketing'),
+        },
+        partnerStatsSection(),
+        {
+          __component: 'sections.feature-grid',
+          eyebrow: 'Capabilities',
+          title: 'What enterprise marketing requires',
+          description:
+            'Four operating layers — every one of them lacking in most agency engagements at this scale.',
+          columns: '2' as const,
+          items: [
+            { title: 'Governance', description: 'Documented approval workflows, audit trails, and creative-review cycles that survive legal/brand sign-off.' },
+            { title: 'Compliance', description: 'Privacy, accessibility, and industry-specific regulatory requirements wired into every campaign template.' },
+            { title: 'Data integrity', description: 'A trusted measurement layer across regions and product lines — not a different number per dashboard.' },
+            { title: 'Operating SLAs', description: 'Predictable response times, named owners, and incident response when something breaks at scale.' },
+          ],
+        },
+        {
+          __component: 'sections.stats-grid',
+          eyebrow: 'Operating numbers',
+          title: 'What enterprise should expect',
+          description:
+            'Targets we operate to on enterprise engagements — these are commitments, not aspirations.',
+          columns: '3' as const,
+          items: [
+            { value: '< 24h', label: 'turnaround on creative review cycles' },
+            { value: '99.9%', label: 'data-pipeline uptime SLO' },
+            { value: '0', label: 'compliance incidents YTD across the book' },
+          ],
+        },
+        {
+          __component: 'sections.faq',
+          title: 'Frequently asked',
+          items: [
+            {
+              question: 'How do you handle multi-region rollouts?',
+              answer: paragraphs(
+                'A single operating model with regional execution layers — central strategy and standards, regional teams (yours or ours) for in-market activation. We have run this across APAC, EMEA, and the Americas simultaneously.',
+              ),
+            },
+            {
+              question: 'Do you sign enterprise security and compliance agreements?',
+              answer: paragraphs(
+                'Yes. SOC 2, GDPR DPAs, and similar are part of every enterprise engagement. We will not start work until the right paperwork is in place.',
+              ),
+            },
+          ],
+        },
+        closingCtaSection(),
+      ],
+    },
+  ];
+}
+
+/**
+ * Idempotent service create — keys off `slug` so re-running the seed after we
+ * add a new entry won't duplicate existing services. Returns the EN entry
+ * (with documentId) so callers can use it as a parent reference.
+ */
+async function ensureService(
+  strapi: Core.Strapi,
+  data: Record<string, unknown>,
+  label: string,
+): Promise<{ documentId: string; id?: number } | null> {
   const api = docs(strapi, 'api::service.service');
-  if ((await api.count()) > 0) {
-    strapi.log.info('[seed] service: skipping — entries exist');
+  const existing = await api.findFirst({
+    filters: { slug: data.slug as string },
+    locale: 'en',
+  } as never);
+  if (existing) {
+    strapi.log.info(`[seed] service (${label}): skipping — exists (${existing.documentId})`);
+    return existing;
+  }
+  return await createEnAndRuDraft(strapi, 'api::service.service', data, label);
+}
+
+async function seedServices(strapi: Core.Strapi, assets: AssetMap) {
+  // Top-level services first so sub-services can reference their parent.
+  const topLevel = buildServices(assets);
+  const created: Record<string, { documentId: string }> = {};
+  for (const s of topLevel) {
+    const entry = await ensureService(strapi, s, s.slug);
+    if (entry) created[s.slug] = entry;
+  }
+
+  // Digital Marketing sub-services — Strategy Development, Franchise, Enterprise.
+  const dm = created['digital-marketing'];
+  if (!dm) {
+    strapi.log.warn('[seed] digital-marketing parent not found — skipping sub-services');
     return;
   }
-  for (const s of buildServices(assets)) {
-    await createEnAndRuDraft(strapi, 'api::service.service', s, s.slug);
+  for (const sub of buildDigitalMarketingSubServices(assets, dm.documentId)) {
+    await ensureService(strapi, sub, sub.slug);
   }
 }
 

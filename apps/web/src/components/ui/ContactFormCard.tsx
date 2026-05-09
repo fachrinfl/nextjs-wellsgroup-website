@@ -4,6 +4,27 @@
 import { useState } from "react";
 import { figmaAssets } from "@/lib/figma-assets";
 
+/**
+ * Contact Form Card — frosted glass card rendered inside every hero
+ * (service pages, about pages, home page, and the Contact Us page) on
+ * the right side of the two-column hero row.
+ *
+ * Pattern (Figma node 865:30447):
+ *  - Heading "Ready to Scale Your Business?" (20/28 Manrope ExtraBold
+ *    white) + tertiary subtitle "Share your goals and let's build the
+ *    right solution."
+ *  - 6 fields: Name, Company, [Email Address | Phone Number] 2-col
+ *    grid, "Where Did You Hear About WellsGroup?" select, "Services
+ *    You are Interested In" select, "How Can We Help?" textarea.
+ *  - Privacy/Terms agreement checkbox (required).
+ *  - Black submit pill with magenta border + gradient text — full
+ *    width, label "Get My Free Proposal".
+ *
+ * Sizes itself via `flex-1 min-w-px` so it can be dropped directly
+ * into a `flex` row alongside a fixed-width left column without an
+ * extra wrapper.
+ */
+
 type Option = { value: string; label: string };
 
 const HEAR_ABOUT_OPTIONS: Option[] = [
@@ -118,12 +139,17 @@ function MessageField({
 export function ContactFormCard() {
   return (
     <form
-      className="backdrop-blur-[42px] bg-[rgba(51,51,51,0.5)] border border-[rgba(198,198,204,0.1)] flex flex-1 flex-col gap-[24px] items-start min-w-px overflow-clip px-[33px] py-[49px] rounded-[32px] shadow-[0px_24px_48px_0px_rgba(25,28,30,0.06)]"
+      className="backdrop-blur-[42px] bg-[rgba(51,51,51,0.5)] border border-[rgba(198,198,204,0.1)] flex flex-1 flex-col gap-[24px] items-start min-w-px overflow-clip p-[33px] rounded-[32px] shadow-[0px_24px_48px_0px_rgba(25,28,30,0.06)]"
       onSubmit={(e) => e.preventDefault()}
     >
-      <h2 className="font-display font-extrabold leading-[32px] text-[24px] text-white">
-        Contact Us!
-      </h2>
+      <div className="flex flex-col gap-[8px] items-start w-full">
+        <h2 className="font-display font-extrabold leading-[28px] text-[20px] text-white">
+          Ready to Scale Your Business?
+        </h2>
+        <p className="font-sans font-normal leading-[1.6] text-[16px] text-[#a0a7b8]">
+          {"Share your goals and let's build the right solution."}
+        </p>
+      </div>
 
       <div className="flex flex-col gap-[16px] items-start w-full">
         <TextInput name="name" placeholder="Name" autoComplete="name" />
@@ -161,6 +187,25 @@ export function ContactFormCard() {
 
         <MessageField name="message" placeholder="How Can We Help?" />
       </div>
+
+      {/* Privacy / ToS agreement — required for ToS compliance per
+          Figma node 865:30527. The "Privacy Policy" and "Terms of
+          Service" labels are plain spans here; wire them to real links
+          when those pages exist. */}
+      <label className="flex gap-[12px] items-start w-full cursor-pointer">
+        <input
+          type="checkbox"
+          name="agree"
+          required
+          className="mt-[3px] size-[20px] shrink-0 rounded-[4px] bg-white border-0 cursor-pointer accent-[#d735ff]"
+        />
+        <span className="font-sans font-normal leading-[1.6] text-[12px] text-[#a0a7b8]">
+          I agree to WellsGroup processing my information to respond to this
+          inquiry, in accordance with the{" "}
+          <span className="text-white">Privacy Policy</span> and{" "}
+          <span className="text-white">Terms of Service</span>.
+        </span>
+      </label>
 
       <button
         type="submit"

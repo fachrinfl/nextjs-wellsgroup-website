@@ -7,6 +7,7 @@ import { TopBar } from "@/components/sections/TopBar";
 import { DigitalMarketingBody } from "@/components/sections/services/DigitalMarketingBody";
 import { DigitalMarketingFaq } from "@/components/sections/services/DigitalMarketingFaq";
 import { DigitalMarketingHero } from "@/components/sections/services/DigitalMarketingHero";
+import { DigitalMarketingSubServices } from "@/components/sections/services/DigitalMarketingSubServices";
 
 export const metadata = {
   title: "Digital Marketing — WellsGroup",
@@ -27,6 +28,7 @@ export default function DigitalMarketingPage() {
       <main className="flex flex-col items-center w-full">
         <PartnerStrip />
         <DigitalMarketingBody />
+        <DigitalMarketingSubServices />
         <DigitalMarketingFaq />
         <NewsletterCta />
       </main>

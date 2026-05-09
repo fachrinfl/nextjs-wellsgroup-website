@@ -109,6 +109,29 @@ export const icons = {
   standardsMonitoring: "/icons/standards-monitoring.svg",
   standardsAgile: "/icons/standards-agile.svg",
 
+  // AI SEO page — 4 icons (24×24, rendered inside a 64×64 outlined
+  // circle) for the AI SEO Capabilities section.
+  aiModeIcon: "/icons/ai-mode.svg",
+  aiOverviewsIcon: "/icons/ai-overviews.svg",
+  chatgptSearchIcon: "/icons/chatgpt-search.svg",
+  geminiSearchIcon: "/icons/gemini-search.svg",
+
+  // Franchise SEO page — 6 icons (24×24, rendered inside a 64×64
+  // outlined circle) for the "Build a Community" horizontal-row
+  // section.
+  franchiseMobileIcon: "/icons/franchise-mobile.svg",
+  franchiseEcommerceIcon: "/icons/franchise-ecommerce.svg",
+  franchiseReviewIcon: "/icons/franchise-review.svg",
+  franchiseFullServiceIcon: "/icons/franchise-full-service.svg",
+  franchiseContentOptIcon: "/icons/franchise-content-opt.svg",
+  franchiseLandingIcon: "/icons/franchise-landing.svg",
+
+  // Contact Us page — outlined icons for the location cards (pin /
+  // phone / email), all rendered inside a magenta-bordered circle.
+  contactLocationPin: "/icons/weui-location-outlined.svg",
+  contactPhoneCircle: "/icons/marketeq-phone.svg",
+  contactEmailCircle: "/icons/formkit-email.svg",
+
   // Branding Services page — six 32×32 value-prop icons (mixed
   // line/duotone iconography sourced from Iconify libraries).
   brandingStandingOut: "/icons/stash-thumb-up-duotone.svg",

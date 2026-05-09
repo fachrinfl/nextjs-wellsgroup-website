@@ -57,30 +57,99 @@ const servicesMenu: readonly MenuItem[] = [
     label: "Web Design & Development",
     href: "/services/web-design-and-development",
     children: [
+      // Trailing "Services" suffix dropped only in this navbar fly-out
+      // — the parent "Services" menu item already supplies that context,
+      // and the verbose names wrap onto a second line in the panel.
+      // The card grid + page metadata keep the full "X Services" names
+      // for standalone-context readability.
       {
-        label: "Branding Services",
+        label: "Branding",
         href: "/services/web-design-and-development/branding-services",
       },
       {
-        label: "Custom Website Design Services",
+        label: "Custom Website Design",
         href: "/services/web-design-and-development/custom-website-design-services",
       },
       {
-        label: "WordPress Website Design Services",
+        label: "WordPress Website Design",
         href: "/services/web-design-and-development/wordpress-website-design-services",
       },
       {
-        label: "Web Hosting Services",
+        label: "Web Hosting",
         href: "/services/web-design-and-development/web-hosting-services",
       },
       {
-        label: "ADA Compliance Services",
+        label: "ADA Compliance",
         href: "/services/web-design-and-development/ada-compliance-services",
       },
     ],
   },
-  { label: "Digital Marketing", href: "/services/digital-marketing" },
-  { label: "Search Engine Optimization", href: "#" },
+  {
+    label: "Digital Marketing",
+    href: "/services/digital-marketing",
+    children: [
+      // Same convention as the WD fly-out: drop the redundant parent
+      // prefix so labels read tightly within the panel ("Strategy
+      // Development" rather than "Digital Marketing Strategy Development").
+      // The CMS + on-page card grid keep the verbose names for context
+      // when the parent isn't visible.
+      {
+        label: "Strategy Development",
+        href: "/services/digital-marketing/strategy-development",
+      },
+      {
+        label: "Franchise",
+        href: "/services/digital-marketing/franchise",
+      },
+      {
+        label: "Enterprise",
+        href: "/services/digital-marketing/enterprise",
+      },
+    ],
+  },
+  {
+    label: "Search Engine Optimization",
+    href: "/services/search-engine-optimization",
+    children: [
+      // Same convention as the WD + DM fly-outs: drop the "Search
+      // Engine Optimization" prefix so labels read tightly inside
+      // the panel ("Local SEO" rather than "Local Search Engine
+      // Optimization"). Page metadata + the on-page card grid keep
+      // the verbose names for standalone-context readability.
+      {
+        label: "Local SEO",
+        href: "/services/search-engine-optimization/local-search-engine-optimization",
+      },
+      {
+        label: "Technical SEO",
+        href: "/services/search-engine-optimization/technical-seo",
+      },
+      {
+        label: "AI SEO",
+        href: "/services/search-engine-optimization/ai-seo",
+      },
+      {
+        label: "Franchise SEO",
+        href: "/services/search-engine-optimization/franchise-seo",
+      },
+      {
+        label: "Enterprise SEO",
+        href: "/services/search-engine-optimization/enterprise-seo",
+      },
+      {
+        label: "SEO Audit",
+        href: "/services/search-engine-optimization/search-engine-optimization-audit",
+      },
+      {
+        label: "Franchise SEO Audit",
+        href: "/services/search-engine-optimization/franchise-seo-audit",
+      },
+      {
+        label: "Enterprise SEO Audit",
+        href: "/services/search-engine-optimization/enterprise-seo-audit",
+      },
+    ],
+  },
   { label: "Pay Per Click Marketing", href: "#" },
   { label: "AI & Search Visibility", href: "#" },
   { label: "Social Media Marketing", href: "#" },
@@ -354,12 +423,17 @@ export function Navbar() {
             onClose={() => setOpenMenu(null)}
           />
 
-          <a
-            href="#"
-            className="font-sans font-semibold leading-[20px] text-[14px] text-white whitespace-nowrap"
+          <Link
+            href="/contact-us"
+            aria-current={pathname === "/contact-us" ? "page" : undefined}
+            className={
+              pathname === "/contact-us"
+                ? "bg-clip-text bg-gradient-to-r from-[#d735ff] to-[#008adf] font-sans font-semibold leading-[20px] text-[14px] text-transparent whitespace-nowrap"
+                : "font-sans font-semibold leading-[20px] text-[14px] text-white whitespace-nowrap"
+            }
           >
             Contact Us
-          </a>
+          </Link>
         </nav>
 
         {/* CTA: "Get a Proposal" — solid #d735ff border, gradient text
