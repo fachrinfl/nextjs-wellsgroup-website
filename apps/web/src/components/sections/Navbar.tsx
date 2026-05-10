@@ -275,7 +275,36 @@ const servicesMenu: readonly MenuItem[] = [
       },
     ],
   },
-  { label: "eCommerce Marketing", href: "#" },
+  {
+    label: "eCommerce Marketing",
+    href: "/services/ecommerce-marketing",
+    children: [
+      {
+        label: "eCommerce SEO",
+        href: "/services/ecommerce-marketing/ecommerce-seo",
+      },
+      {
+        label: "eCommerce PPC",
+        href: "/services/ecommerce-marketing/ecommerce-ppc",
+      },
+      {
+        label: "eCommerce Optimization",
+        href: "/services/ecommerce-marketing/ecommerce-optimization",
+      },
+      {
+        label: "Shopify SEO",
+        href: "/services/ecommerce-marketing/shopify-seo",
+      },
+      {
+        label: "Shopify Web Design",
+        href: "/services/ecommerce-marketing/shopify-web-design",
+      },
+      {
+        label: "eCommerce Website Design",
+        href: "/services/ecommerce-marketing/ecommerce-website-design",
+      },
+    ],
+  },
 ];
 
 const aboutMenu: readonly MenuItem[] = [
