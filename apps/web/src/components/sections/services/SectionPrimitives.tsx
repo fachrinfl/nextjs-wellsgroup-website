@@ -13,13 +13,14 @@ import { icons } from "@/lib/icons";
  * `bg-[#fbfbfb]`. Defaults are the most common surface for each pill.
  */
 
-export function GradientCheckIcon() {
+export function GradientCheckIcon({ size = 20 }: { size?: number } = {}) {
   return (
     <img
       alt=""
       aria-hidden="true"
       src={icons.checkGradient}
-      className="block size-[20px] shrink-0"
+      className="block shrink-0"
+      style={{ width: size, height: size }}
     />
   );
 }

@@ -189,8 +189,55 @@ const servicesMenu: readonly MenuItem[] = [
       },
     ],
   },
-  { label: "AI & Search Visibility", href: "#" },
-  { label: "Social Media Marketing", href: "#" },
+  {
+    label: "AI & Search Visibility",
+    href: "/services/ai-search-visibility",
+    children: [
+      // Same convention as the other fly-outs: drop the redundant
+      // parent prefix so labels read tightly inside the panel
+      // ("AI Brand Visibility Audit" rather than "AI & Search
+      // Visibility — AI Brand Visibility Audit"). The CMS + on-page
+      // card grid keep the verbose names for context.
+      {
+        label: "Generative Engine, LLM & AI SEO",
+        href: "/services/ai-search-visibility/generative-engine-llm-ai-seo",
+      },
+      {
+        label: "AI & LLM Visibility Tracking",
+        href: "/services/ai-search-visibility/ai-llm-visibility-tracking",
+      },
+      {
+        label: "AI Brand Visibility Audit",
+        href: "/services/ai-search-visibility/ai-brand-visibility-audit",
+      },
+    ],
+  },
+  {
+    label: "Social Media Marketing",
+    href: "/services/social-media-marketing",
+    children: [
+      // Same convention as the other fly-outs: drop the redundant
+      // "Social Media" prefix where it would read as repetition inside
+      // the panel ("Management" rather than "Social Media Management").
+      // The CMS + on-page card grid keep the verbose names for context.
+      {
+        label: "Social Media Management",
+        href: "/services/social-media-marketing/social-media-management",
+      },
+      {
+        label: "Brand Management",
+        href: "/services/social-media-marketing/social-media-brand-management",
+      },
+      {
+        label: "Franchise Social Media",
+        href: "/services/social-media-marketing/franchise-social-media-marketing",
+      },
+      {
+        label: "Enterprise Social Media",
+        href: "/services/social-media-marketing/enterprise-social-media-marketing",
+      },
+    ],
+  },
   { label: "Social Media Advertising", href: "#" },
   { label: "Link Building", href: "#" },
   { label: "eCommerce Marketing", href: "#" },
