@@ -264,7 +264,17 @@ const servicesMenu: readonly MenuItem[] = [
       },
     ],
   },
-  { label: "Link Building", href: "#" },
+  {
+    label: "Link Building",
+    href: "/services/link-building",
+    children: [
+      { label: "Digital PR", href: "/services/link-building/digital-pr" },
+      {
+        label: "HARO Link Building",
+        href: "/services/link-building/haro-link-building",
+      },
+    ],
+  },
   { label: "eCommerce Marketing", href: "#" },
 ];
 
