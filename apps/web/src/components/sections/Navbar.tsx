@@ -238,7 +238,32 @@ const servicesMenu: readonly MenuItem[] = [
       },
     ],
   },
-  { label: "Social Media Advertising", href: "#" },
+  {
+    label: "Social Media Advertising",
+    href: "/services/social-media-advertising",
+    children: [
+      // Same convention as sibling fly-outs: drop the redundant
+      // "Advertising" suffix where it would read as repetition inside
+      // the panel. The CMS + on-page card grid keep the verbose names
+      // for context.
+      {
+        label: "Facebook Advertising",
+        href: "/services/social-media-advertising/facebook-advertising",
+      },
+      {
+        label: "Instagram Advertising",
+        href: "/services/social-media-advertising/instagram-advertising",
+      },
+      {
+        label: "Twitter (X) Advertising",
+        href: "/services/social-media-advertising/twitter-x-advertising",
+      },
+      {
+        label: "LinkedIn Advertising",
+        href: "/services/social-media-advertising/linkedin-advertising",
+      },
+    ],
+  },
   { label: "Link Building", href: "#" },
   { label: "eCommerce Marketing", href: "#" },
 ];
