@@ -189,19 +189,19 @@ export function Footer() {
           </p>
           <div className="content-stretch flex gap-[24px] items-start relative shrink-0">
             <a
-              href="#"
+              href="/privacy-policy"
               className="font-sans font-normal leading-[20px] text-[14px] text-[color:#a0a7b8] hover:text-white transition-colors whitespace-nowrap"
             >
               Privacy Policy
             </a>
             <a
-              href="#"
+              href="/terms-of-service"
               className="font-sans font-normal leading-[20px] text-[14px] text-[color:#a0a7b8] hover:text-white transition-colors whitespace-nowrap"
             >
               Terms of Service
             </a>
             <a
-              href="#"
+              href="/cookie-policy"
               className="font-sans font-normal leading-[20px] text-[14px] text-[color:#a0a7b8] hover:text-white transition-colors whitespace-nowrap"
             >
               Cookie Policy
